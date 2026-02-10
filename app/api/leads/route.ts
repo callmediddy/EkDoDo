@@ -19,19 +19,21 @@ export async function POST(request: Request) {
 
     if (supabase) {
       tasks.push(
-        supabase.from("leads").insert([
-          {
-            full_name: lead.fullName,
-            phone: lead.phone,
-            email: lead.email || null,
-            intent: lead.intent,
-            property_type: lead.propertyType,
-            budget: lead.budget || null,
-            locality: lead.locality || null,
-            message: lead.message || null,
-            source: lead.source || null
-          }
-        ])
+        Promise.resolve(
+          supabase.from("leads").insert([
+            {
+              full_name: lead.fullName,
+              phone: lead.phone,
+              email: lead.email || null,
+              intent: lead.intent,
+              property_type: lead.propertyType,
+              budget: lead.budget || null,
+              locality: lead.locality || null,
+              message: lead.message || null,
+              source: lead.source || null
+            }
+          ])
+        )
       );
     }
 
